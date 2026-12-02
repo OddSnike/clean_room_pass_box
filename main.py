@@ -16,13 +16,7 @@ def main():
     try:
         while True:
             try:
-                dist = pass_box.measure_tray_position()
-                pass_box.manage_pass_box()
-                print(
-                    f"[PASS-BOX] Tray Pos: {dist:5.1f} cm | "
-                    f"Door A: {'OPEN' if pass_box.door_a_open else 'CLOSED'} | "
-                    f"Door B: {'OPEN' if pass_box.door_b_open else 'CLOSED'}"
-                )
+                print("Do your things")
             except CleanroomPassBoxError as e:
                 print(f"[WARNING] Sensor/Pass-Box fault: {e}")
             time.sleep(0.5)
