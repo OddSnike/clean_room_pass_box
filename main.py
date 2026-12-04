@@ -2,6 +2,8 @@
 Live execution script for the Cleanroom Pass-Box on physical Raspberry Pi hardware.
 """
 import time
+from math import dist
+
 from cleanroom_pass_box import CleanroomPassBox
 from cleanroom_pass_box_error import CleanroomPassBoxError
 
@@ -16,7 +18,8 @@ def main():
     try:
         while True:
             try:
-                print("Do your things")
+                dist = pass_box.measure_tray_position()
+                print(f"La distanza è: {dist}")
             except CleanroomPassBoxError as e:
                 print(f"[WARNING] Sensor/Pass-Box fault: {e}")
             time.sleep(0.5)
