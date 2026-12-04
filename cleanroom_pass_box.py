@@ -95,7 +95,17 @@ class CleanroomPassBox:
         """
         User Story 2: Opens/closes Door A while enforcing mutual exclusion with Door B.
         """
-        pass
+        if open_state:
+            if self.door_b_open:
+                raise CleanroomPassBoxError
+            if self.door_a_open:
+                return
+            self.change_servo_a(7)
+            self.door_a_open = True
+        else:
+            if self.door_a_open:
+                self.change_servo_a(2)
+                self.door_a_open = False
 
     def set_door_b(self, open_state: bool) -> None:
         """

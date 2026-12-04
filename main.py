@@ -18,8 +18,10 @@ def main():
     try:
         while True:
             try:
-                dist = pass_box.measure_tray_position()
-                print(f"La distanza è: {dist}")
+                pass_box.set_door_a(True)
+                time.sleep(2)
+                pass_box.set_door_a(False)
+                time.sleep(2)
             except CleanroomPassBoxError as e:
                 print(f"[WARNING] Sensor/Pass-Box fault: {e}")
             time.sleep(0.5)
